@@ -1,0 +1,17 @@
+name: Python Container Action
+
+on: [push]
+
+jobs:
+  run-python-container:
+    runs-on: ubuntu-latest
+    container: python:3.11
+
+    steps:
+      - name: Mostrar versión de Python
+        run: python --version
+
+      - name: Ejecutar comando dentro del contenedor
+        run: |
+          echo "Hola desde un contenedor de Python en GitHub Actions"
+          python -c "print('La acción corrió correctamente dentro del contenedor')"
